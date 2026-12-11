@@ -1,0 +1,80 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  "default_agent": "build",
+
+  "compaction": {
+    "auto": true,
+    "background": true,
+    "keep": {
+      "tokens": 20000
+    },
+    "buffer": "20%"
+  },
+
+  "tool_output": {
+    "max_lines": 1200,
+    "max_bytes": 51200
+  },
+
+  "agents": {
+    "explore": {
+      "description": "Focused repository search, documentation lookup, and log triage",
+      "mode": "subagent",
+      "model": "anthropic/claude-haiku-5-5",
+      "system": "Read only the files and bounded log excerpts needed for the assigned question. Return findings, evidence, and unresolved points without loading unrelated repositories.",
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    },
+
+    "build": {
+      "description": "Implementation, focused testing, and routine project work",
+      "model": "anthropic/claude-sonnet-5-5"
+    },
+
+    "ethercat-debug": {
+      "description": "Complex EtherCAT timing, confinement, interface, and cross-component debugging",
+      "mode": "subagent",
+      "model": "openai/gpt-6.1-sol",
+      "system": "Use only after lower-cost investigation has isolated a concrete hardware, snapd, ROS 2, or recording failure. Preserve exact hardware and process state and distinguish observed results from hypotheses."
+    },
+
+    "compaction": {
+      "model": "anthropic/claude-haiku-5-5"
+    }
+  },
+
+  "plugins": [
+    "@tarquinen/opencode-dcp@3.2.2",
+    "@devtheops/opencode-plugin-otel@2.1.0",
+    {
+      "package": "opencode-pty/v2",
+      "options": {
+        "hostname": "127.0.0.1",
+        "autostart": false
+      }
+    }
+  ],
+
+  "instructions": [
+    "configs/opencode/context-rules.md"
+  ],
+
+  "watcher": {
+    "ignore": [
+      "**/*.snap",
+      "**/*.mkv",
+      "**/*.mp4",
+      "**/prime/**",
+      "**/stage/**",
+      "**/.snapcraft/**",
+      "**/built-snap/**",
+      "**/logs/**"
+    ]
+  }
+}
