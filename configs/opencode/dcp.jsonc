@@ -1,0 +1,46 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Tarquinen/opencode-dynamic-context-pruning/master/dcp.schema.json",
+
+  "enabled": true,
+  "autoUpdate": false,
+  "debug": false,
+  "pruneNotification": "minimal",
+  "pruneNotificationType": "toast",
+
+  "turnProtection": {
+    "enabled": true,
+    "turns": 4
+  },
+
+  "protectedFilePatterns": [
+    "**/AGENT-HANDOFF.md",
+    "**/SKILL.md",
+    "**/snapcraft.yaml",
+    "**/demo-steps.md",
+    "**/reproducibility-guide.md"
+  ],
+
+  "compress": {
+    "mode": "range",
+    "permission": "allow",
+    "showCompression": false,
+    "summaryBuffer": true,
+    "minContextLimit": "35%",
+    "maxContextLimit": "65%",
+    "nudgeFrequency": 4,
+    "iterationNudgeThreshold": 12,
+    "nudgeForce": "soft",
+    "protectTags": true,
+    "protectUserMessages": false
+  },
+
+  "strategies": {
+    "deduplication": {
+      "enabled": true
+    },
+    "purgeErrors": {
+      "enabled": true,
+      "turns": 4
+    }
+  }
+}
